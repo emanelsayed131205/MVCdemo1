@@ -13,6 +13,7 @@ namespace MVCdemo1.Context
         protected override void OnModelCreating(ModelBuilder modelBuilder) //api
         {
             modelBuilder.ApplyConfigurationsFromAssembly(Assembly.GetExecutingAssembly());
+
            
         }
         #region DBSets
