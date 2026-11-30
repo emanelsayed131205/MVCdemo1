@@ -1,3 +1,9 @@
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Options;
+using MVCdemo1.Context;
+using MVCdemo1.Reposatories.Classes;
+using MVCdemo1.Reposatories.Interfaces;
+
 namespace MVCdemo1
 {
     public class Program
@@ -8,6 +14,21 @@ namespace MVCdemo1
 
             // Add services to the container.
             builder.Services.AddControllersWithViews();
+            //Navigate ConnectionString ->AppSetting.dev.json -> configration
+            builder.Services.AddDbContext<GymDbContext>(Options =>
+            {
+                //multiple ways of connection string :
+                Options.UseSqlServer(builder.Configuration.GetConnectionString("DefailtConnection"));
+                //Options.UseSqlServer(builder.Configuration.GetSection("ConnectionStrings")["DefailtConnection"]);
+                //Options.UseSqlServer(builder.Configuration["ConnectionStrings:DefailtConnection"]);
+            }); //add DBContext to the application container 
+            //add service IPlanReposatory to container 
+            builder.Services.AddScoped<IplanReposatory,Planareposatory>();
+
+
+
+
+
 
             var app = builder.Build();
 

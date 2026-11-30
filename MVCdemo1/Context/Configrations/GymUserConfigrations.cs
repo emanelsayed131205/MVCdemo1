@@ -16,7 +16,7 @@ namespace MVCdemo1.Context.Configrations
             builder.Property(X => X.Email)
                 .HasColumnType("varchar")
                 .HasMaxLength(100);
-            builder.Property(X => X.Address);
+            builder.ComplexProperty(X => X.Address);
             builder.HasIndex(X => X.Email).IsUnique();
             builder.HasIndex(X => X.Phone).IsUnique();
 
