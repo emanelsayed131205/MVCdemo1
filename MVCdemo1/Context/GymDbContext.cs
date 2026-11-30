@@ -6,10 +6,8 @@ namespace MVCdemo1.Context
 {
     public class GymDbContext:DbContext
     {
-        protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
-        {
-            optionsBuilder.UseSqlServer("server=. ;Database=GymCG01;Trusted_Connection=true;TrustServerCertificate=true");
-        }
+        public GymDbContext(DbContextOptions<GymDbContext> options) : base(options) { } //dependency injection 
+        
         protected override void OnModelCreating(ModelBuilder modelBuilder) //api
         {
             modelBuilder.ApplyConfigurationsFromAssembly(Assembly.GetExecutingAssembly());
@@ -17,6 +15,8 @@ namespace MVCdemo1.Context
            
         }
         #region DBSets
+        public DbSet<Trainer> Trainers { get; set; }
+
         public DbSet<Member> Members { get; set; }
         public DbSet<Membership> Membership { get; set; }
         public DbSet<Plan> Plans { get; set; }

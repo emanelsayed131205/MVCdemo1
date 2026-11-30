@@ -1,0 +1,34 @@
+﻿@{
+    String pageTitle = "Plans";
+    Console.WriteLine(" ");
+    List<int> Numbers = [1, 2, 3, 4, 5];
+    int Age = 15;
+
+}
+<!DOCTYPE html>
+<html>
+    <head>
+
+    </head>
+    <body>
+        <h1>@pageTitle</h1>
+        <p> hello from razor view</p> @*hot reload donot require you to reload the web page after html code *@  
+    @if (Age >= 18)
+        {
+            <h2>adult</h2>
+        }
+        else
+        {
+            <h2>young</h2>
+
+        }
+        <ul>
+        @foreach (var num in Numbers)
+        {
+          <li>   <p>@num</p> </li>
+        }
+
+        </ul>
+        <a asp-controller="Home" asp-action="Index">Home Page</a> @*tag helper ,like <a herf> ,add tag helpers exist in viewimports file in views *@
+    </body>
+</html>
